@@ -3,5 +3,7 @@ __pycache__/
 *.pyc
 server.log
 server.err
+auth.log
+auth.err
 serial_dump.hex
 lidar-*.png
