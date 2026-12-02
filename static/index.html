@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lidar-web</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div id="app">
+  <main id="stage">
+    <canvas id="view"></canvas>
+
+    <div class="hud">
+      <div class="brand">
+        <span class="led" id="led"></span>
+        <b>lidar-web</b>
+        <span class="sep">/</span>
+        <span id="source">sim</span>
+      </div>
+      <div id="status">connecting...</div>
+    </div>
+
+    <div class="legend">
+      <span><i class="dot raw"></i>raw</span>
+      <span><i class="dot filt"></i>filtered</span>
+    </div>
+
+    <div class="stats">
+      <span>points <b id="st-count">-</b></span>
+      <span>dropped <b id="st-drop">-</b></span>
+      <span>nearest <b id="st-near">-</b></span>
+      <span>rate <b id="st-fps">-</b></span>
+      <span>proc <b id="st-proc">-</b></span>
+    </div>
+
+    <div class="pause hidden" id="pause">paused</div>
+  </main>
+
+  <aside id="panel">
+    <div class="panel-head">
+      <span>filters</span>
+      <button id="btn-reset" class="ghost">reset</button>
+    </div>
+
+    <section>
+      <div class="row">
+        <label class="check"><input type="checkbox" data-cfg="use_median" checked><span>median filter</span></label>
+        <output class="val" data-val="median_window">5</output>
+      </div>
+      <input type="range" data-cfg="median_window" min="3" max="15" step="2" value="5">
+      <p class="hint">окно по соседям в угловом порядке</p>
+    </section>
+
+    <section>
+      <div class="row">
+        <label class="check"><input type="checkbox" data-cfg="use_knn" checked><span>k-NN outliers</span></label>
+        <output class="val" data-val="knn_k">3</output>
+      </div>
+      <input type="range" data-cfg="knn_k" min="1" max="10" step="1" value="3">
+      <div class="row sub">
+        <span>radius</span>
+        <output class="val" data-val="knn_radius">0.25</output>
+      </div>
+      <input type="range" data-cfg="knn_radius" min="0.05" max="1" step="0.05" value="0.25">
+    </section>
+
+    <section>
+      <div class="row">
+        <label class="check"><input type="checkbox" data-cfg="use_temporal" checked><span>temporal median</span></label>
+        <output class="val" data-val="temporal_frames">5</output>
+      </div>
+      <input type="range" data-cfg="temporal_frames" min="1" max="15" step="1" value="5">
+      <div class="row sub">
+        <span>bins</span>
+        <output class="val" data-val="angular_bins">360</output>
+      </div>
+      <input type="range" data-cfg="angular_bins" min="180" max="720" step="60" value="360">
+    </section>
+
+    <section>
+      <div class="row sub">
+        <span>range, m</span>
+        <output class="val" data-val="range_max">12</output>
+      </div>
+      <input type="range" data-cfg="range_min" min="0" max="3" step="0.05" value="0.05">
+      <input type="range" data-cfg="range_max" min="2" max="12" step="0.5" value="12">
+    </section>
+
+    <section>
+      <div class="row sub"><span>mask sectors, deg</span></div>
+      <input id="masks" class="text" type="text" placeholder="200-230, 10-20">
+    </section>
+
+    <section class="actions">
+      <label class="check"><input type="checkbox" id="show-raw" checked><span>show raw</span></label>
+      <div class="buttons">
+        <button id="btn-pause">pause</button>
+        <button id="btn-png">png</button>
+      </div>
+    </section>
+
+    <div class="foot">YDLIDAR T-mini Pro / 360 / 12 m</div>
+  </aside>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>
